@@ -21,7 +21,7 @@ export const TREATMENTS = [
 export const PRICES: [string, [string, string, string][]][] = [
   ['Na start', [['Wizyta zapoznawcza i rozmowa', '0 zł', 'nie dotykamy zębów, tylko rozmawiamy'], ['Przegląd z planem leczenia', '180 zł', 'z RTG pantomograficznym'], ['Konsultacja specjalistyczna', '250 zł', 'endodonta, protetyk, chirurg']]],
   ['Higiena', [['Higienizacja', '380 zł', 'skaling, piaskowanie, polerowanie, fluoryzacja'], ['Higienizacja dla dzieci', '220 zł', 'do 12 lat'], ['Instruktaż szczotkowania', '0 zł', 'przy każdej higienizacji']]],
-  ['Leczenie', [['Wypełnienie małe / średnie / duże', '350 / 450 / 550 zł', 'zależy od wielkości ubytku'], ['Leczenie kanałowe', '1 400–2 200 zł', 'zależy od liczby kanałów'], ['Usunięcie zęba', '400–900 zł', 'zwykłe lub chirurgiczne']]],
+  ['Leczenie', [['Wypełnienie małe', '350 zł', 'jedna ściana zęba'], ['Wypełnienie średnie', '450 zł', 'dwie ściany'], ['Wypełnienie duże', '550 zł', 'trzy ściany albo odbudowa'], ['Leczenie kanałowe', '1 400–2 200 zł', 'zależy od liczby kanałów'], ['Usunięcie zęba', '400–900 zł', 'zwykłe lub chirurgiczne']]],
   ['Estetyka i protetyka', [['Wybielanie nakładkowe', '1 300 zł', 'z nakładkami do domu'], ['Korona pełnoceramiczna', '2 600 zł', 'z projektem cyfrowym'], ['Implant z koroną', '5 900 zł', 'cała procedura, bez dopłat']]],
   ['Komfort', [['Gaz rozweselający', '150 zł', 'za wizytę'], ['Sedacja dożylna', '900 zł', 'z anestezjologiem']]],
 ];

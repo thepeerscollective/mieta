@@ -46,11 +46,10 @@ export default function Listen() {
         <p className="pl-db" aria-live="polite"><b>{dbAt(s, mix)}</b> dB</p>
       </div>
       <div className="pl-bars" ref={bars} aria-hidden="true">{Array.from({ length: N }, (_, i) => <i key={i} />)}</div>
-      <label className="pl-mix">
-        <span>tak brzmi</span>
-        <input type="range" min={0} max={100} value={Math.round(mix * 100)} onChange={e => store.mix(+e.target.value / 100)} aria-label="Od dźwięku na żywo do wersji w słuchawkach" />
-        <span>w naszych słuchawkach</span>
-      </label>
+      <div className="pl-mode" role="group" aria-label="Jak słuchasz">
+        <button aria-pressed={mix < .5} onClick={() => store.mix(0)}>bez słuchawek</button>
+        <button aria-pressed={mix >= .5} onClick={() => store.mix(1)}>w słuchawkach</button>
+      </div>
     </div>
   );
 }

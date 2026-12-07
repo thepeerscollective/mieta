@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PRICES } from '@/lib/data';
 import { href } from '@/lib/base';
 
@@ -9,6 +9,8 @@ const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 /** Click treatments, they land on a handwritten plan card with a running total. */
 export default function PlanCard() {
   const [picked, setPicked] = useState<string[]>([]);
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => { const l = list.current; if (l) l.scrollTop = l.scrollHeight; }, [picked.length]);
   const all = PRICES.flatMap(([, items]) => items);
   const rows = all.filter(([a]) => picked.includes(a));
   let lo = 0, hi = 0;
@@ -36,15 +38,15 @@ export default function PlanCard() {
           <p className="ph-head">plan leczenia <span suppressHydrationWarning>{today}</span></p>
           {rows.length === 0
             ? <p className="hand empty">tu dopiszemy zabiegi, które zaznaczysz po lewej</p>
-            : <ol className="hand">{rows.map(([a, b]) => <li key={a}><span>{a}</span><span>{b}</span></li>)}</ol>}
+            : <ol className="hand" ref={list}>{rows.map(([a, b]) => <li key={a}><span>{a}</span><span>{b}</span></li>)}</ol>}
           <p className="hand sum"><span>razem</span><span>{rows.length ? (lo === hi ? `${fmt(lo)} zł` : `${fmt(lo)}–${fmt(hi)} zł`) : '…'}</span></p>
           <p className="hand sig">lek. dent. Anna Mięta</p>
         </div>
-        <p className="paper-note">To orientacyjna kartka. Prawdziwą wypisujemy po przeglądzie, z ceną każdego etapu. Ceny się nie zmieniają w trakcie leczenia: jeśli trzeba zrobić więcej, najpierw rozmawiamy. Od 1 500 zł możesz rozłożyć koszt na raty 0%, do 24 rat.</p>
         <div className="row">
           <button className="btn b-line" disabled={!rows.length} onClick={() => window.print()}>Zapisz kartkę jako PDF</button>
           <a className="btn b-green" href={href('/rezerwacja/')}>Umów wizytę</a>
         </div>
+        <p className="paper-note">To orientacyjna kartka. Prawdziwą wypisujemy po przeglądzie, z ceną każdego etapu. Ceny się nie zmieniają w trakcie leczenia: jeśli trzeba zrobić więcej, najpierw rozmawiamy. Od 1 500 zł możesz rozłożyć koszt na raty 0%, do 24 rat.</p>
       </aside>
       {rows.length > 0 && <a className="msum" href="#kartka"><span>{`razem: ${lo === hi ? fmt(lo) : `${fmt(lo)}–${fmt(hi)}`} zł`}</span><b>zobacz kartkę ↓</b></a>}
     </div>

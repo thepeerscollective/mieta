@@ -35,7 +35,7 @@ export default function Home() {
       <section className="sec soft"><div className="wrap room-wrap">
         <div>
           <h2>Rozejrzyj się po poczekalni</h2>
-          <p className="lead">Parter, bez schodów, ul. Limanowskiego 12. Kliknij coś na zdjęciu.</p>
+          <p className="lead">Parter, bez schodów, ul. Limanowskiego 12. Kliknij coś na zdjęciu, na telefonie dotknij kropki.</p>
         </div>
         <Room />
       </div></section>

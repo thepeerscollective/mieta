@@ -486,3 +486,44 @@ button.tplay:hover svg,.on .tplay svg{opacity:1}
 .paper ol li span:last-child{white-space:nowrap;text-align:right}.paper ol li span:first-child{min-width:0}
 .msum{display:none}
 @media (max-width:900px){.msum{display:flex;justify-content:space-between;align-items:center;position:sticky;bottom:12px;margin-top:16px;background:var(--ink);color:var(--white);border-radius:14px;padding:14px 18px;font-size:15px;z-index:5}.msum b{color:var(--mint);font-weight:500}.plan{display:block}.card-wrap{margin-top:24px}#kartka{scroll-margin-top:calc(var(--navh) + 12px)}}
+.pl-mode{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;margin-top:4px}
+.pl-mode button{border-radius:999px;padding:9px 12px;font-size:14px;color:#9FBFB2;transition:background .2s,color .2s}
+.pl-mode button[aria-pressed=true]{background:var(--mint);color:var(--ink);font-weight:600}
+/* plan card never taller than the screen: the list scrolls inside the paper */
+@media (min-width:901px){
+  .card-wrap{max-height:calc(100svh - var(--navh) - 32px);display:flex;flex-direction:column}
+  .card-wrap .paper{flex:1 1 auto;min-height:0}
+  .paper ol{overflow-y:auto;min-height:0;padding-right:4px;scrollbar-width:thin}
+  .card-wrap .row,.card-wrap .paper-note{flex:none}
+}
+.paper{min-height:0}
+.paper .hand{font-size:22px}
+.paper .sum{font-size:28px}
+.paper .empty{min-height:110px}
+@media (min-width:901px){.paper ol{scroll-behavior:smooth}}
+/* the orange dot sits exactly on the object, the label grows away from it */
+.spot{transform:translate(-14px,-21px);align-items:center}
+.spot b{white-space:nowrap}
+.spot:hover,.spot:focus-visible{transform:translate(-16px,-21px)}
+.spot.flip{flex-direction:row-reverse;padding:7px 8px 7px 14px;transform:translate(calc(-100% + 14px),-21px)}
+.spot.flip:hover,.spot.flip:focus-visible{transform:translate(calc(-100% + 16px),-21px);grid-template-columns:auto 12px;padding:9px 10px 10px 14px}
+.spot.flip:hover i,.spot.flip:focus-visible i{grid-column:2;grid-row:1}
+.spot.flip:hover b,.spot.flip:focus-visible b{grid-column:1;grid-row:1;text-align:right}
+.spot.flip:hover span,.spot.flip:focus-visible span{grid-column:1;text-align:right}
+.spot i{box-shadow:0 0 0 4px rgba(242,140,104,.3)}
+.room .ph,.room img{aspect-ratio:3/2;width:100%;height:auto;object-fit:cover;display:block}
+.spot{transform:translate(-14px,-15px)}
+.spot:hover,.spot:focus-visible{transform:translate(-16px,-15px);background:#fff}
+.spot.flip{transform:translate(calc(-100% + 14px),-15px)}
+.spot.flip:hover,.spot.flip:focus-visible{transform:translate(calc(-100% + 16px),-15px)}
+.sec .room .ph{max-height:none!important}
+@media (max-width:560px){
+  .spot{padding:6px;background:rgba(255,255,255,.9)}
+  .spot b,.spot span{display:none}
+  .spot.flip{padding:6px}
+  .spot.open{display:grid;padding:9px 12px 10px 10px;z-index:3;background:#fff;border-radius:14px;grid-template-columns:12px auto;column-gap:8px}
+  .spot.open b{display:block}
+  .spot.open span{display:block;grid-column:2;width:170px}
+  .spot.flip.open{padding:9px 10px 10px 12px;grid-template-columns:auto 12px}
+  .spot.flip.open i{grid-column:2;grid-row:1}.spot.flip.open b{grid-column:1;grid-row:1;text-align:right}.spot.flip.open span{grid-column:1;text-align:right}
+}
