@@ -15,7 +15,7 @@ export default function RootCanal() {
   return (
     <>
       <section className="hero"><div className="wrap g2">
-        <div className="rv in"><p className="k">Leczenie / Endodoncja</p><h1>Leczenie kanałowe<br /><em>pod mikroskopem.</em></h1>
+        <div className="rv in"><p className="where">leczenie / endodoncja</p><h1>Leczenie kanałowe pod mikroskopem.</h1>
           <p className="lead">Ratujemy ząb, który inni chcą usunąć. Pod mikroskopem widzimy kanały 25 razy większe, więc leczenie jest dokładniejsze i zwykle kończy się na jednej wizycie.</p>
           <div className="g3" style={{ margin: '36px 0', gap: 16 }}>{[['1–2', 'wizyty'], ['90–120', 'minut'], ['94%', 'skuteczność po 5 latach']].map(([a, b]) => <div key={b}><b className="h2">{a}</b><p style={{ color: 'var(--grey)', fontSize: 15 }}>{b}</p></div>)}</div>
           <a className="btn b-green" href={href('/rezerwacja/?lekarz=kruk&powod=kanałowe')}>Umów konsultację endodontyczną</a></div>

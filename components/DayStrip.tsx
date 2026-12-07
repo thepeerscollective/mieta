@@ -24,7 +24,7 @@ export default function DayStrip() {
       </div>
       {sel === null
         ? <p className="k" style={{ margin: 0 }}>Wybierz dzień, a pokażemy godziny</p>
-        : <a className="btn b-green" style={{ justifySelf: 'start' }} href={href(`/rezerwacja/?d=${days[sel].d.toISOString().slice(0, 10)}`)}>Wybierz godzinę, {D[days[sel].d.getDay()]} {days[sel].d.getDate()} →</a>}
+        : <a className="btn b-green" style={{ justifySelf: 'start' }} href={href(`/rezerwacja/?d=${days[sel].d.toISOString().slice(0, 10)}`)}>{`Wybierz godzinę, ${D[days[sel].d.getDay()]} ${days[sel].d.getDate()} →`}</a>}
     </div>
   );
 }

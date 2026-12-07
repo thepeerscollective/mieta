@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <>
       <section className="hero"><div className="wrap">
-        <p className="k rv in">Kontakt</p><h1 className="rv in">Wpadnij,<br /><em>zadzwoń, napisz.</em></h1>
+        <h1 className="rv in">Wpadnij, zadzwoń, napisz.</h1>
         <div className="g3 rv in" style={{ marginTop: 'clamp(10px,6.22vh,56px)' }}>
           {[['Telefon', PHONE, 'odbieramy pon–pt 8–20', `tel:${PHONE.replace(/\s/g, '')}`], ['Adres', 'ul. Limanowskiego 12', 'Kraków Podgórze, parter, bez schodów', 'https://maps.google.com/?q=Limanowskiego+12+Krak%C3%B3w'], ['E-mail', MAIL, 'odpisujemy w ciągu 2 godzin', `mailto:${MAIL}`]].map(([k, v, s, h]) => (
             <a key={k} href={h} style={{ borderTop: '1px solid var(--line)', paddingTop: 20 }}><p className="k">{k}</p><p className="h3" style={{ margin: '8px 0' }}>{v}</p><p style={{ color: 'var(--grey)' }}>{s}</p></a>

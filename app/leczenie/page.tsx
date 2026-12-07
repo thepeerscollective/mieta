@@ -9,7 +9,7 @@ export default function Treatments() {
   return (
     <>
       <section className="hero"><div className="wrap g2" style={{ alignItems: 'end' }}>
-        <div className="rv in"><p className="k">Leczenie</p><h1>Wszystko w jednym<br /><em>gabinecie.</em></h1></div>
+        <div className="rv in"><h1>Wszystko w jednym gabinecie.</h1></div>
         <p className="lead rv in">Bez odsyłania do innych specjalistów i bez pięciu różnych recepcji. Jedna karta, jeden opiekun, jeden plan.</p>
       </div></section>
       {TREATMENTS.map((t, i) => (

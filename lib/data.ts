@@ -10,12 +10,12 @@ export const TEAM: Doc[] = [
 ];
 
 export const TREATMENTS = [
-  { n: '01', slug: 'profilaktyka', title: 'Profilaktyka i higienizacja', short: 'przegląd, skaling, piaskowanie', items: ['Przegląd z planem leczenia', 'Higienizacja: skaling, piaskowanie, fluoryzacja', 'Lakowanie u dzieci'], from: 'od 180 zł', img: 'l01' },
-  { n: '02', slug: 'zachowawcze', title: 'Leczenie zachowawcze', short: 'wypełnienia, leczenie próchnicy', items: ['Wypełnienia kompozytowe', 'Leczenie próchnicy w znieczuleniu', 'Odbudowa zęba'], from: 'od 350 zł', img: 'l02' },
-  { n: '03', slug: 'kanalowe', title: 'Endodoncja pod mikroskopem', short: 'leczenie kanałowe, re-endo', items: ['Leczenie kanałowe 1–4 kanały', 'Ponowne leczenie (re-endo)', 'Usuwanie złamanych narzędzi'], from: 'od 1 400 zł', img: 'l03' },
-  { n: '04', slug: 'estetyka', title: 'Estetyka', short: 'wybielanie, bonding, licówki', items: ['Wybielanie nakładkowe i gabinetowe', 'Bonding', 'Licówki porcelanowe'], from: 'od 900 zł', img: 'l04' },
-  { n: '05', slug: 'protetyka', title: 'Protetyka i implanty', short: 'korony, mosty, implanty', items: ['Korony pełnoceramiczne', 'Mosty', 'Implanty z koroną'], from: 'od 2 200 zł', img: 'l05' },
-  { n: '06', slug: 'dzieci', title: 'Dzieci', short: 'pierwsza wizyta, lakowanie, adaptacja', items: ['Pierwsza wizyta „poznajemy fotel”', 'Leczenie zębów mlecznych', 'Gaz rozweselający dla dzieci'], from: 'od 0 zł', img: 'l06' },
+  { n: '01', slug: 'profilaktyka', time: '60 min', snd: 2, title: 'Profilaktyka i higienizacja', short: 'przegląd, skaling, piaskowanie', items: ['Przegląd z planem leczenia', 'Higienizacja: skaling, piaskowanie, fluoryzacja', 'Lakowanie u dzieci'], from: 'od 180 zł', img: 'l01' },
+  { n: '02', slug: 'zachowawcze', time: '45 min', snd: 0, title: 'Leczenie zachowawcze', short: 'wypełnienia, leczenie próchnicy', items: ['Wypełnienia kompozytowe', 'Leczenie próchnicy w znieczuleniu', 'Odbudowa zęba'], from: 'od 350 zł', img: 'l02' },
+  { n: '03', slug: 'kanalowe', time: '90 min', snd: 3, title: 'Endodoncja pod mikroskopem', short: 'leczenie kanałowe, re-endo', items: ['Leczenie kanałowe 1–4 kanały', 'Ponowne leczenie (re-endo)', 'Usuwanie złamanych narzędzi'], from: 'od 1 400 zł', img: 'l03' },
+  { n: '04', slug: 'estetyka', time: '60 min', snd: 1, title: 'Estetyka', short: 'wybielanie, bonding, licówki', items: ['Wybielanie nakładkowe i gabinetowe', 'Bonding', 'Licówki porcelanowe'], from: 'od 900 zł', img: 'l04' },
+  { n: '05', slug: 'protetyka', time: '2–3 wizyty', snd: 0, title: 'Protetyka i implanty', short: 'korony, mosty, implanty', items: ['Korony pełnoceramiczne', 'Mosty', 'Implanty z koroną'], from: 'od 2 200 zł', img: 'l05' },
+  { n: '06', slug: 'dzieci', time: '30 min', snd: 1, title: 'Dzieci', short: 'pierwsza wizyta, lakowanie, adaptacja', items: ['Pierwsza wizyta „poznajemy fotel”', 'Leczenie zębów mlecznych', 'Gaz rozweselający dla dzieci'], from: 'od 0 zł', img: 'l06' },
 ];
 
 export const PRICES: [string, [string, string, string][]][] = [
@@ -23,5 +23,5 @@ export const PRICES: [string, [string, string, string][]][] = [
   ['Higiena', [['Higienizacja', '380 zł', 'skaling, piaskowanie, polerowanie, fluoryzacja'], ['Higienizacja dla dzieci', '220 zł', 'do 12 lat'], ['Instruktaż szczotkowania', '0 zł', 'przy każdej higienizacji']]],
   ['Leczenie', [['Wypełnienie małe / średnie / duże', '350 / 450 / 550 zł', 'zależy od wielkości ubytku'], ['Leczenie kanałowe', '1 400–2 200 zł', 'zależy od liczby kanałów'], ['Usunięcie zęba', '400–900 zł', 'zwykłe lub chirurgiczne']]],
   ['Estetyka i protetyka', [['Wybielanie nakładkowe', '1 300 zł', 'z nakładkami do domu'], ['Korona pełnoceramiczna', '2 600 zł', 'z projektem cyfrowym'], ['Implant z koroną', '5 900 zł', 'cała procedura, bez dopłat']]],
-  ['Komfort', [['Gaz rozweselający', '150 zł', 'za wizytę'], ['Sedacja dożylna', '900 zł', 'z anestezjologiem'], ['Raty 0%', '0 zł', 'od 1 500 zł, do 24 rat']]],
+  ['Komfort', [['Gaz rozweselający', '150 zł', 'za wizytę'], ['Sedacja dożylna', '900 zł', 'z anestezjologiem']]],
 ];

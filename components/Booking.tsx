@@ -89,7 +89,7 @@ export default function Booking() {
             </div>
             <div className="slots">
               <h3>{day ? fmtDay(day) : 'Wybierz dzień'}</h3>
-              <p style={{ color: 'var(--grey)', fontSize: 15 }}>{doc || 'pierwszy wolny lekarz'} · 60 min</p>
+              <p style={{ color: 'var(--grey)', fontSize: 15 }}>{`${doc || 'pierwszy wolny lekarz'}, 60 min`}</p>
               {day && <div className="slots-grid">{HOURS.map(h => <button key={h} disabled={takenHour(h)} style={takenHour(h) ? { opacity: .35, cursor: 'default' } : undefined} aria-pressed={hour === h} onClick={() => setHour(h)}>{takenHour(h) ? `${h} · zajęte` : h}</button>)}</div>}
               {hour && <p style={{ fontSize: 15, marginBottom: 18 }}>Wybrano {hour}. Termin trzymamy dla Ciebie 10 minut.</p>}
               <button className="btn b-green" disabled={!hour} style={!hour ? { opacity: .4 } : undefined} onClick={() => setStep(3)}>Dalej: Twoje dane →</button>

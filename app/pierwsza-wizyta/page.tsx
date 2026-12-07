@@ -15,7 +15,7 @@ export default function FirstVisit() {
   return (
     <>
       <section className="hero"><div className="wrap g2">
-        <div className="rv in"><p className="k">Pierwsza wizyta · 60 minut · 0 zł</p><h1>Nie byłeś u dentysty od lat?<br /><em>Zacznijmy od rozmowy.</em></h1>
+        <div className="rv in"><p className="where">pierwsza wizyta: 60 minut, 0 zł</p><h1>Nie byłeś u dentysty od lat? Zacznijmy od rozmowy.</h1>
           <p className="lead">Pierwsza wizyta nie ma nic wspólnego z wiertłem. Siadasz na kanapie, mówisz, co Cię martwi, a my pokazujemy, co da się zrobić i ile to kosztuje.</p>
           <a className="btn b-green" style={{ marginTop: 'clamp(10px,3.56vh,32px)' }} href={href('/rezerwacja/?powod=pierwsza')}>Umów wizytę zapoznawczą</a></div>
         <div className="rv in"><Img n="m10" alt="Pacjentka rozmawia z dentystką na kanapie w poczekalni" arch ratio="4/5" eager /></div>
@@ -41,7 +41,7 @@ export default function FirstVisit() {
       </div></section>
 
       <section className="sec dark"><div className="wrap">
-        <h2 className="rv" style={{ marginBottom: 'clamp(10px,5.33vh,48px)' }}>Kiedy strach jest<br /><em>naprawdę duży.</em></h2>
+        <h2 className="rv" style={{ marginBottom: 'clamp(10px,5.33vh,48px)' }}>Kiedy strach jest naprawdę duży.</h2>
         <div className="g3">
           {[['Gaz rozweselający', 'Podtlenek azotu przez maseczkę. Jesteś przytomny, ale spokojny. Działa po 3 minutach, znika po 5.', '+150 zł'], ['Sedacja dożylna', 'Z anestezjologiem. Pamiętasz niewiele. Dobra przy dużych zabiegach.', '+900 zł'], ['Wizyta adaptacyjna', 'Kilka krótkich spotkań bez leczenia, żeby przyzwyczaić się do gabinetu.', '0 zł']].map(([h, p, c]) => (
             <div className="rv" key={h} style={{ borderTop: '1px solid #3B6A5C', paddingTop: 24 }}><h3>{h}</h3><p style={{ color: '#CFE0D8', margin: '10px 0 18px' }}>{p}</p><b className="h3" style={{ color: 'var(--peach)' }}>{c}</b></div>
@@ -56,7 +56,7 @@ export default function FirstVisit() {
 
       <section className="sec soft"><div className="wrap" style={{ textAlign: 'center' }}>
         <h2 className="rv">Zacznij od kawy.</h2>
-        <p className="lead rv" style={{ margin: '14px auto 32px' }}>Wizyta zapoznawcza · 60 minut · 0 zł</p>
+        <p className="lead rv" style={{ margin: "14px auto 32px" }}>Wizyta zapoznawcza: 60 minut, 0 zł</p>
         <a className="btn b-green rv" href={href('/rezerwacja/?powod=pierwsza')}>Umów wizytę zapoznawczą</a>
       </div></section>
     </>
