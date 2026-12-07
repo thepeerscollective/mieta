@@ -423,8 +423,8 @@ button.tplay:hover svg,.on .tplay svg{opacity:1}
 .spot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);border-radius:999px;padding:7px 14px 7px 8px;font-size:14px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .spot i{width:12px;height:12px;border-radius:50%;background:var(--peach);flex:none}
 .spot span{display:none;color:var(--grey);font-size:13px;max-width:200px}
-.spot:hover,.spot:focus-visible{z-index:2;border-radius:14px;align-items:flex-start;flex-wrap:wrap}
-.spot:hover span,.spot:focus-visible span{display:block;flex-basis:100%;padding-left:20px}
+.spot:hover,.spot:focus-visible{z-index:2;border-radius:14px;display:grid;grid-template-columns:12px auto;column-gap:8px;padding:9px 14px 10px 10px}
+.spot:hover span,.spot:focus-visible span{display:block;grid-column:2;width:190px;margin-top:2px}
 
 .crew h2{margin-bottom:24px}
 .crew ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-bottom:24px}
