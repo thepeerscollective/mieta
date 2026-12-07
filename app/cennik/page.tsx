@@ -7,8 +7,8 @@ export default function Prices() {
   return (
     <section className="sec price-page"><div className="wrap">
       <div className="pp-head">
-        <h1>Cennik, który sam sobie policzysz</h1>
-        <p className="lead">Zaznacz, co Cię czeka, a ceny zsumują się na kartce obok. Bez „od” bez końca. Jeśli coś może kosztować więcej, piszemy dlaczego. Ceny aktualne od 1 października 2026.</p>
+        <h1>Policz rachunek, zanim przyjdziesz</h1>
+        <p className="lead">Zaznacz, co Cię czeka, a ceny zsumują się na kartce obok. Bez wiecznego „od”: jeśli coś może kosztować więcej, piszemy dlaczego. Ceny aktualne od 1 października 2026.</p>
       </div>
       <PlanCard />
     </div></section>

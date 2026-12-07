@@ -527,3 +527,17 @@ button.tplay:hover svg,.on .tplay svg{opacity:1}
   .spot.flip.open{padding:9px 10px 10px 12px;grid-template-columns:auto 12px}
   .spot.flip.open i{grid-column:2;grid-row:1}.spot.flip.open b{grid-column:1;grid-row:1;text-align:right}.spot.flip.open span{grid-column:1;text-align:right}
 }
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+/* rights: a ruled list, like rules pinned on a wall, not six equal cards */
+.rights{grid-template-columns:1fr 1fr;gap:0 56px}
+.rights div,.rights div.rv{background:none;border-radius:0;padding:18px 0 18px 64px;border-top:1px solid var(--line);position:relative}
+.rights .p{position:absolute;left:0;top:16px;font-size:22px}
+.rights h3{margin:0 0 4px}
+@media (max-width:640px){.rights{grid-template-columns:1fr}}
+.privacy{max-width:760px}
+.privacy h1{font-size:clamp(36px,4.4vw,60px);line-height:1;margin-bottom:20px}
+.privacy h2{font-size:24px;margin:48px 0 8px}
+.privacy dl div{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.privacy dt{font-weight:600}.privacy dd{color:var(--grey)}
+@media (max-width:640px){.privacy dl div{grid-template-columns:1fr;gap:4px}}
+.demo-note{font-size:13px;opacity:.7;margin-top:10px}

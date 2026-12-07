@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Umów wizytę', description: 'Umów 
 export default function Book() {
   return (
     <section className="hero"><div className="wrap">
-      <p className="k rv in">Umów wizytę · 3 kroki · ok. 1 minuta</p>
+      <p className="k rv in">Umów wizytę: 3 kroki, około minuty</p>
       <h1 className="rv in" style={{ marginBottom: 'clamp(10px,4.44vh,40px)' }}>Wybierz, co Ci najbardziej pasuje.</h1>
       <Booking />
     </div></section>

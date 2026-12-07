@@ -17,8 +17,7 @@ export default function Treatments() {
           <div className="wrap g2">
             <div className="rv" style={{ order: i % 2 ? 2 : 1 }}><Img n={t.img} alt={t.title} arch={i % 2 === 0} ratio="4/3" /></div>
             <div className="rv" style={{ order: i % 2 ? 1 : 2 }}>
-              <span className="h2" style={{ color: 'var(--mint)' }}>{t.n}</span>
-              <h2 style={{ margin: '8px 0 24px' }}>{t.title}</h2>
+              <h2 style={{ margin: '0 0 24px' }}>{t.title}</h2>
               <ul className="price-list">{t.items.map(x => <li key={x}><span>{x}</span></li>)}</ul>
               <div className="row" style={{ marginTop: 'clamp(10px,3.11vh,28px)' }}>
                 <b className="h3">{t.from}</b>

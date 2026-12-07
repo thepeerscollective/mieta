@@ -17,7 +17,7 @@ export default function RootCanal() {
       <section className="hero"><div className="wrap g2">
         <div className="rv in"><p className="where">leczenie / endodoncja</p><h1>Leczenie kanałowe pod mikroskopem.</h1>
           <p className="lead">Ratujemy ząb, który inni chcą usunąć. Pod mikroskopem widzimy kanały 25 razy większe, więc leczenie jest dokładniejsze i zwykle kończy się na jednej wizycie.</p>
-          <div className="g3" style={{ margin: '36px 0', gap: 16 }}>{[['1–2', 'wizyty'], ['90–120', 'minut'], ['94%', 'skuteczność po 5 latach']].map(([a, b]) => <div key={b}><b className="h2">{a}</b><p style={{ color: 'var(--grey)', fontSize: 15 }}>{b}</p></div>)}</div>
+          <p className="lead" style={{ margin: '14px 0 32px' }}>Jedna wizyta trwa 90–120 minut, przy stanie zapalnym potrzebne są dwie. Po pięciu latach 94% zębów leczonych w ten sposób nadal ma się dobrze.</p>
           <a className="btn b-green" href={href('/rezerwacja/?lekarz=kruk&powod=kanałowe')}>Umów konsultację endodontyczną</a></div>
         <div className="rv in"><Img n="l10" alt="Mikroskop stomatologiczny nad fotelem" arch ratio="4/5" eager /></div>
       </div></section>
@@ -33,7 +33,7 @@ export default function RootCanal() {
 
       <section className="sec"><div className="wrap g2" style={{ alignItems: 'start' }}>
         <div className="rv"><h2>Ile kosztuje.</h2><p className="lead" style={{ marginTop: 14 }}>Cena zależy od liczby kanałów. Podajemy ją przed leczeniem, po zdjęciu RTG.</p></div>
-        <ul className="price-list rv">{[['Ząb przedni · 1 kanał', '1 400 zł'], ['Przedtrzonowiec · 2 kanały', '1 700 zł'], ['Trzonowiec · 3–4 kanały', '2 200 zł'], ['Ponowne leczenie (re-endo)', '+ 400 zł'], ['Odbudowa po leczeniu', 'od 450 zł']].map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
+        <ul className="price-list rv">{[['Ząb przedni, 1 kanał', '1 400 zł'], ['Przedtrzonowiec, 2 kanały', '1 700 zł'], ['Trzonowiec, 3–4 kanały', '2 200 zł'], ['Ponowne leczenie (re-endo)', '+ 400 zł'], ['Odbudowa po leczeniu', 'od 450 zł']].map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
       </div></section>
 
       <section className="sec soft"><div className="wrap g2">

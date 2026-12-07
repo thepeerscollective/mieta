@@ -2,14 +2,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { TEAM } from '@/lib/data';
 import { href } from '@/lib/base';
+import { fromYmd, hoursFor, isOpen, taken, today as today0 } from '@/lib/slots';
 
-const REASONS = ['Pierwsza wizyta po przerwie · 0 zł', 'Przegląd · 180 zł', 'Higienizacja · 380 zł', 'Coś mnie boli', 'Leczenie kanałowe', 'Wizyta dziecka'];
-const COMFORT = ['Bez dodatków', 'Słuchawki i koc', 'Gaz rozweselający +150 zł', 'Chcę najpierw porozmawiać'];
-const DOCS = ['Dowolny · najszybszy termin', ...TEAM.slice(0, 4).map(d => d.name.replace('lek. dent. ', 'dr '))];
-const HOURS = ['8:00', '9:30', '11:00', '13:30', '15:00', '17:30', '19:00'];
+const REASONS = ['Pierwsza wizyta po przerwie, 0\u00a0zł', 'Przegląd, 180\u00a0zł', 'Higienizacja, 380\u00a0zł', 'Coś mnie boli', 'Leczenie kanałowe', 'Wizyta dziecka'];
+const COMFORT = ['Koc i herbata przed wizytą', 'Gaz rozweselający +150\u00a0zł', 'Chcę najpierw porozmawiać'];
+const DOCS = ['Dowolny, najszybszy termin', ...TEAM.slice(0, 4).map(d => d.name.replace('lek. dent. ', 'dr '))];
 const PL_DAYS = ['nd', 'pn', 'wt', 'śr', 'cz', 'pt', 'sb'];
 const PL_MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 const MONTHS = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+
+const norm = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+const docName = (d: string) => (!d || d.startsWith('Dowolny') ? 'pierwszy wolny lekarz' : d);
 
 function Chips({ list, value, set }: { list: string[]; value: string; set: (v: string) => void }) {
   return <div className="chips">{list.map(l => <button key={l} type="button" className="chip" aria-pressed={value === l} onClick={() => set(value === l ? '' : l)}>{l}</button>)}</div>;
@@ -26,24 +29,25 @@ export default function Booking() {
   const [name, setName] = useState('');
 
   useEffect(() => {
-    const t = new Date(); t.setHours(0, 0, 0, 0); setToday(t);
+    setToday(today0());
     const q = new URLSearchParams(location.search);
-    const d = q.get('lekarz'); if (d) { const m = DOCS.find(x => x.toLowerCase().includes(d)); if (m) setDoc(m); }
-    const r = q.get('powod'); if (r) { const m = REASONS.find(x => x.toLowerCase().includes(r)); if (m) setReason(m); }
+    const qd = fromYmd(q.get('d') ?? ''); if (qd && isOpen(qd)) { setDay(qd); const qh = q.get('h'); if (qh && hoursFor(qd).includes(qh) && !taken(qd, qh)) setHour(qh); }
+    const d = q.get('lekarz'); if (d) { const m = DOCS.slice(1).find(x => norm(x).includes(norm(d))); if (m) setDoc(m); }
+    const r = q.get('powod'); if (r) { const m = REASONS.find(x => norm(x).includes(norm(r))); if (m) setReason(m); }
   }, []);
 
   const month = useMemo(() => {
     if (!today) return null;
-    const off = today.getDate() > 22 ? 1 : 0;
+    const off = (day ?? today).getMonth() !== today.getMonth() || today.getDate() > 22 ? 1 : 0;
     const first = new Date(today.getFullYear(), today.getMonth() + off, 1);
     const n = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
     const cells: (Date | null)[] = Array((first.getDay() + 6) % 7).fill(null);
     for (let i = 1; i <= n; i++) cells.push(new Date(first.getFullYear(), first.getMonth(), i));
     return { cells, label: `${MONTHS[first.getMonth()]} ${first.getFullYear()}` };
-  }, [today]);
+  }, [today, day]);
 
-  const isFree = (d: Date) => !!today && d > today && d.getDay() !== 0 && (d.getDate() * 7) % 5 !== 0;
-  const takenHour = (h: string) => !!day && (day.getDate() + h.length * 3 + parseInt(h)) % 4 === 0;
+  const isFree = (d: Date) => !!today && isOpen(d);
+  const takenHour = (h: string) => !!day && taken(day, h);
   const fmtDay = (d: Date) => `${PL_DAYS[d.getDay()]}, ${d.getDate()} ${PL_MONTHS[d.getMonth()]}`;
 
   const Stepper = (
@@ -58,8 +62,9 @@ export default function Booking() {
     <div className="done-box rv in">
       <p className="k">Gotowe</p>
       <h2 style={{ margin: '14px 0' }}>Do zobaczenia, {name.split(' ')[0] || 'do zobaczenia'}.</h2>
-      <p className="lead" style={{ margin: '0 auto 28px' }}>{day && fmtDay(day)}, {hour} · {doc || 'pierwszy wolny lekarz'}. Przypomnimy SMS-em dzień wcześniej. Jeśli coś się zmieni, odwołasz jednym kliknięciem, bez tłumaczenia się.</p>
+      <p className="lead" style={{ margin: '0 auto 28px' }}>{day && fmtDay(day)}, {hour}, {docName(doc)}. Przypomnimy SMS-em dzień wcześniej. Jeśli coś się zmieni, odwołasz jednym kliknięciem, bez tłumaczenia się.</p>
       <a className="btn b-green" href={href('/pierwsza-wizyta/')}>Zobacz, jak wygląda wizyta</a>
+      <p className="demo-note">To strona pokazowa, więc rezerwacja nigdzie nie poszła.</p>
     </div>
   );
 
@@ -89,8 +94,8 @@ export default function Booking() {
             </div>
             <div className="slots">
               <h3>{day ? fmtDay(day) : 'Wybierz dzień'}</h3>
-              <p style={{ color: 'var(--grey)', fontSize: 15 }}>{`${doc || 'pierwszy wolny lekarz'}, 60 min`}</p>
-              {day && <div className="slots-grid">{HOURS.map(h => <button key={h} disabled={takenHour(h)} style={takenHour(h) ? { opacity: .35, cursor: 'default' } : undefined} aria-pressed={hour === h} onClick={() => setHour(h)}>{takenHour(h) ? `${h} · zajęte` : h}</button>)}</div>}
+              <p style={{ color: 'var(--grey)', fontSize: 15 }}>{`${docName(doc)}, 60 min`}</p>
+              {day && <div className="slots-grid">{hoursFor(day).map(h => <button key={h} disabled={takenHour(h)} style={takenHour(h) ? { opacity: .35, cursor: 'default' } : undefined} aria-pressed={hour === h} onClick={() => setHour(h)}>{takenHour(h) ? `${h}, zajęte` : h}</button>)}</div>}
               {hour && <p style={{ fontSize: 15, marginBottom: 18 }}>Wybrano {hour}. Termin trzymamy dla Ciebie 10 minut.</p>}
               <button className="btn b-green" disabled={!hour} style={!hour ? { opacity: .4 } : undefined} onClick={() => setStep(3)}>Dalej: Twoje dane →</button>
             </div>
@@ -110,8 +115,8 @@ export default function Booking() {
           <dl className="summary">
             <h3>Twoja wizyta</h3>
             <div><dt>Powód</dt><dd>{reason}</dd></div>
-            <div><dt>Komfort</dt><dd>{comfort}</dd></div>
-            <div><dt>Lekarz</dt><dd>{doc || 'pierwszy wolny'}</dd></div>
+            <div><dt>Komfort</dt><dd>{comfort || 'bez dodatków'}</dd></div>
+            <div><dt>Lekarz</dt><dd>{docName(doc)}</dd></div>
             <div><dt>Termin</dt><dd>{day && fmtDay(day)}, {hour}</dd></div>
             <p style={{ color: 'var(--grey)', fontSize: 14 }}>Przypomnimy SMS-em dzień wcześniej. Odwołasz jednym kliknięciem, bez tłumaczenia się.</p>
           </dl>

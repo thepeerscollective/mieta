@@ -34,9 +34,9 @@ export function Footer() {
         <div><a className="logo" href={href('/')}><b>mięta</b></a><p>{ADDRESS}<br />{HOURS}<br /><a href={`tel:${PHONE.replace(/\s/g, '')}`}>{PHONE}</a><br /><a href={`mailto:${MAIL}`}>{MAIL}</a></p></div>
         <ul><li><a href={href('/pierwsza-wizyta/')}>Pierwsza wizyta</a></li><li><a href={href('/leczenie/')}>Leczenie</a></li><li><a href={href('/cennik/')}>Cennik</a></li></ul>
         <ul><li><a href={href('/zespol/')}>Zespół</a></li><li><a href={href('/kontakt/')}>Kontakt</a></li><li><a href={href('/rezerwacja/')}>Umów wizytę</a></li></ul>
-        <ul><li><a href={href('/cennik/')}>Raty 0%</a></li><li><a href="#">Polityka prywatności</a></li><li><a href="#">Instagram</a></li></ul>
+        <ul><li><a href={href('/cennik/')}>Raty 0%</a></li><li><a href={href('/polityka-prywatnosci/')}>Polityka prywatności</a></li></ul>
       </div>
-      <div className="foot-bottom">Gabinet bez barier · parking dla pacjentów · płatność kartą i BLIK · © {new Date().getFullYear()} · projekt: peers</div>
+      <div className="foot-bottom"><span>Gabinet bez barier, parking dla pacjentów, płatność kartą i BLIK.</span><span>{`© ${new Date().getFullYear()}, koncept: peers collective`}</span></div>
     </div></footer>
   );
 }
