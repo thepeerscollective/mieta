@@ -76,9 +76,7 @@ em,.it{font-style:normal;background:linear-gradient(transparent 60%,var(--mint) 
 .foot-bottom{border-top:1px solid #2A4A40;margin-top:48px;padding-top:20px;color:#8FA79D;font-family:var(--mono);font-size:12px;text-transform:uppercase}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* images */
 .ph{position:relative;overflow:hidden;background:var(--mint-l);border-radius:var(--r)}
@@ -250,7 +248,6 @@ main>section:first-child{padding-top:clamp(28px,4vh,48px);border-top:0}
 .g2>div>.ph,.g2>.rv>.ph{max-height:72vh}
 
 /* motion: none on content - calm, everything is already there. Only a reading bar in the nav */
-.rv,.rv.in{opacity:1!important;transform:none!important;transition:none!important}
 .nav::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--mint);transform:scaleX(var(--p,0));transform-origin:left}
 
 /* clinic gallery: one screen, no holes */
@@ -541,3 +538,32 @@ button.tplay:hover svg,.on .tplay svg{opacity:1}
 .privacy dt{font-weight:600}.privacy dd{color:var(--grey)}
 @media (max-width:640px){.privacy dl div{grid-template-columns:1fr;gap:4px}}
 .demo-note{font-size:13px;opacity:.7;margin-top:10px}
+
+/* first visit: one hour on a clock line */
+.hour{list-style:none;position:relative;margin:0;padding:0 0 0 clamp(90px,10vw,130px);max-width:900px}
+.hour::before{content:"";position:absolute;left:clamp(60px,7vw,92px);top:10px;bottom:10px;width:2px;background:var(--line)}
+.hour li{position:relative;padding:0 0 clamp(18px,3.4vh,34px)}
+.hour li::before{content:"";position:absolute;left:calc(-1 * clamp(90px,10vw,130px) + clamp(60px,7vw,92px) - 5px);top:9px;width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-l)}
+.hour time{position:absolute;left:calc(-1 * clamp(90px,10vw,130px));top:3px;font-family:var(--mono);font-size:14px;color:var(--grey)}
+.hour h3{margin:0 0 6px}
+.hour p{color:var(--grey);max-width:56ch}
+.hour .end{padding-bottom:0}
+.hour .end::before{background:var(--green,#1F4D3F)}
+/* strong fear: a calm price list instead of cards */
+.price-list.calm li{align-items:flex-start}
+.price-list.calm .nm{display:block;font-family:var(--sans,inherit);font-weight:600;font-size:20px;letter-spacing:0}
+.price-list.calm small{max-width:60ch;margin-top:6px;color:#CFE0D8}
+.dark .price-list li{border-color:#3B6A5C}
+.dark .price-list b{color:var(--peach)}
+/* team as a staff list, not cards */
+.crew{display:grid}
+.crew-row{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.4fr) 130px;gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(14px,2.6vh,24px) 0;border-top:1px solid var(--line)}
+.crew-row:last-child{border-bottom:1px solid var(--line)}
+.crew-row .ph{width:120px;height:150px!important;aspect-ratio:auto!important}
+.crew-row h3{margin:0}
+.crew-row .role{color:var(--grey);font-size:15px;margin-top:6px}
+.crew-row .bio{color:var(--grey);font-size:16px}
+.crew-row .link{justify-self:end}
+@media (max-width:760px){.crew-row{grid-template-columns:84px 1fr;align-items:start}.crew-row .ph{width:84px;height:104px!important}.crew-row .bio,.crew-row .link{grid-column:2;justify-self:start}
+.hour{padding-left:70px}.hour::before{left:48px}.hour time{left:-70px}.hour li::before{left:-27px}}
+.dark .price-list.calm b.nm{color:#fff}

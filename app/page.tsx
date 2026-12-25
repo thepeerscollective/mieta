@@ -12,9 +12,8 @@ export default function Home() {
     <>
       <section className="hero hero-snd"><div className="wrap">
         <div className="hs-text">
-          <p className="where">gabinet stomatologiczny na Podgórzu</p>
           <h1>Najpierw posłuchaj wiertła. Potem zdecyduj.</h1>
-          <p className="lead">Większość z nas boi się dźwięku, nie bólu. Tu usłyszysz, jak naprawdę brzmi gabinet i jak brzmi w słuchawkach, które dostajesz na fotelu.</p>
+          <p className="lead">Gabinet stomatologiczny na Podgórzu. Większość z nas boi się dźwięku, nie bólu. Tu usłyszysz, jak naprawdę brzmi gabinet i jak brzmi w słuchawkach, które dostajesz na fotelu.</p>
           <Listen />
           <div className="row"><a className="btn b-green" href={href('/rezerwacja/?powod=pierwsza')}>Umów pierwszą wizytę, 0 zł</a><a className="link" href={href('/cennik/')}>albo najpierw cennik</a></div>
         </div>

@@ -15,20 +15,20 @@ export default function FirstVisit() {
   return (
     <>
       <section className="hero"><div className="wrap g2">
-        <div className="rv in"><p className="where">pierwsza wizyta: 60 minut, 0 zł</p><h1>Dawno nie było Cię u dentysty? Zacznijmy od rozmowy.</h1>
-          <p className="lead">Pierwsza wizyta nie ma nic wspólnego z wiertłem. Siadasz na kanapie, mówisz, co Cię martwi, a my pokazujemy, co da się zrobić i ile to kosztuje.</p>
+        <div className="rv in"><h1>Dawno nie było Cię u dentysty? Zacznijmy od rozmowy.</h1>
+          <p className="lead">Pierwsza wizyta nie ma nic wspólnego z wiertłem. Siadasz na kanapie, mówisz, co Cię martwi, a my pokazujemy, co da się zrobić i ile to kosztuje. Trwa godzinę i jest bezpłatna.</p>
           <a className="btn b-green" style={{ marginTop: 'clamp(10px,3.56vh,32px)' }} href={href('/rezerwacja/?powod=pierwsza')}>Umów wizytę zapoznawczą</a></div>
         <div className="rv in"><Img n="m10" alt="Pacjentka rozmawia z dentystką na kanapie w poczekalni" arch ratio="4/5" eager /></div>
       </div></section>
 
       <section className="sec soft"><div className="wrap">
         <h2 className="rv" style={{ marginBottom: 'clamp(10px,5.33vh,48px)' }}>Co się wydarzy w ciągu godziny.</h2>
-        <div className="mins">
-          {[['0–15 min', 'Rozmowa na kanapie', 'Opowiadasz, co Cię boli i czego się boisz. Nic nie oglądamy, jeśli nie chcesz.', 25], ['15–30 min', 'Spokojny przegląd', 'Lusterko, lampka i zdjęcie panoramiczne. Bez wiercenia, bez zastrzyków.', 50], ['30–45 min', 'Plan i cena na kartce', 'Pokazujemy zdjęcie na ekranie, tłumaczymy po ludzku i rozpisujemy koszty.', 75], ['45–60 min', 'Twoje pytania', 'Pytasz o wszystko. Plan zabierasz do domu i decydujesz, kiedy chcesz.', 100]].map(([t, h, p, w]) => (
-            <div className="rv" key={t as string}><span className="t">{t}</span><h3>{h}</h3><p>{p}</p><div className="bar"><i style={{ width: `${w}%` }} /></div></div>
+        <ol className="hour">
+          {[['0:00', 'Rozmowa na kanapie', 'Opowiadasz, co Cię boli i czego się boisz. Nic nie oglądamy, jeśli nie chcesz.'], ['0:15', 'Spokojny przegląd', 'Lusterko, lampka i zdjęcie panoramiczne. Bez wiercenia, bez zastrzyków.'], ['0:30', 'Plan i cena na kartce', 'Pokazujemy zdjęcie na ekranie, tłumaczymy po ludzku i rozpisujemy koszty.'], ['0:45', 'Twoje pytania', 'Pytasz o wszystko. Plan zabierasz do domu i decydujesz, kiedy chcesz.']].map(([t, h, p]) => (
+            <li key={t}><time>{t}</time><h3>{h}</h3><p>{p}</p></li>
           ))}
-        </div>
-        <p className="quote rv" style={{ marginTop: 'clamp(10px,4.44vh,40px)' }}>Ile to kosztuje? Nic. Pierwsza wizyta jest bezpłatna i do niczego nie zobowiązuje.</p>
+          <li className="end"><time>1:00</time><h3>Wychodzisz z planem</h3><p>Nic nie płacisz i niczego nie podpisujesz.</p></li>
+        </ol>
       </div></section>
 
       <section className="sec"><div className="wrap">
@@ -42,11 +42,11 @@ export default function FirstVisit() {
 
       <section className="sec dark"><div className="wrap">
         <h2 className="rv" style={{ marginBottom: 'clamp(10px,5.33vh,48px)' }}>Kiedy strach jest naprawdę duży.</h2>
-        <div className="g3">
-          {[['Gaz rozweselający', 'Podtlenek azotu przez maseczkę. Cały czas wiesz, co się dzieje, tylko bez nerwów. Działa po 3 minutach, znika po 5.', '+150 zł'], ['Sedacja dożylna', 'Z anestezjologiem. Pamiętasz niewiele. Dobra przy dużych zabiegach.', '+900 zł'], ['Wizyta adaptacyjna', 'Kilka krótkich spotkań bez leczenia, żeby przyzwyczaić się do gabinetu.', '0 zł']].map(([h, p, c]) => (
-            <div className="rv" key={h} style={{ borderTop: '1px solid #3B6A5C', paddingTop: 24 }}><h3>{h}</h3><p style={{ color: '#CFE0D8', margin: '10px 0 18px' }}>{p}</p><b className="h3" style={{ color: 'var(--peach)' }}>{c}</b></div>
+        <ul className="price-list calm">
+          {[['Wizyta adaptacyjna', 'Kilka krótkich spotkań bez leczenia, żeby przyzwyczaić się do gabinetu.', '0 zł'], ['Gaz rozweselający', 'Podtlenek azotu przez maseczkę. Cały czas wiesz, co się dzieje, tylko bez nerwów. Działa po 3 minutach, znika po 5.', '+150 zł'], ['Sedacja dożylna', 'Z anestezjologiem. Pamiętasz niewiele. Dobra przy dużych zabiegach.', '+900 zł']].map(([h, p, c]) => (
+            <li key={h}><span><b className="nm">{h}</b><small>{p}</small></span><b>{c}</b></li>
           ))}
-        </div>
+        </ul>
       </div></section>
 
       <section className="sec"><div className="wrap g2" style={{ alignItems: 'start' }}>

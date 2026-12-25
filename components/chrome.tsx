@@ -42,12 +42,3 @@ export function Footer() {
 }
 
 /** Fades sections in as they scroll into view. */
-export function Reveal() {
-  const path = usePathname();
-  useEffect(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, [path]);
-  return null;
-}

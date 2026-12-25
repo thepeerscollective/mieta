@@ -15,7 +15,7 @@ export default function RootCanal() {
   return (
     <>
       <section className="hero"><div className="wrap g2">
-        <div className="rv in"><p className="where">leczenie / endodoncja</p><h1>Leczenie kanałowe pod mikroskopem.</h1>
+        <div className="rv in"><h1>Leczenie kanałowe pod mikroskopem.</h1>
           <p className="lead">Ratujemy ząb, który inni chcą usunąć. Pod mikroskopem widzimy kanały 25 razy większe, więc leczenie jest dokładniejsze i zwykle kończy się na jednej wizycie.</p>
           <p className="lead" style={{ margin: '14px 0 32px' }}>Jedna wizyta trwa 90–120 minut, przy stanie zapalnym potrzebne są dwie. Po pięciu latach 94% zębów leczonych w ten sposób nadal ma się dobrze.</p>
           <a className="btn b-green" href={href('/rezerwacja/?lekarz=kruk&powod=kanałowe')}>Umów konsultację endodontyczną</a></div>
@@ -26,7 +26,7 @@ export default function RootCanal() {
         <h2 className="rv" style={{ marginBottom: 'clamp(10px,3.56vh,32px)' }}>Jak to wygląda, krok po kroku.</h2>
         <ol className="steps rv">
           {[['Znieczulenie', 'Żel, potem cienka igła. Czekamy, aż ząb jest zupełnie „cichy”.'], ['Koferdam', 'Cienka gumowa osłona izoluje ząb. Nic nie spływa do gardła.'], ['Oczyszczenie kanałów', 'Pod mikroskopem, mechanicznie i płukaniem. To najdłuższa część.'], ['Wypełnienie', 'Kanały zamykamy na ciepło. Ząb dostaje szczelną odbudowę.'], ['Kontrola', 'Zdjęcie RTG po leczeniu i kontrola po 6 i 12 miesiącach.']].map(([h, p], i) => (
-            <li key={h}><span className="n">0{i + 1}</span><h3>{h}</h3><p>{p}</p></li>
+            <li key={h}><span className="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></li>
           ))}
         </ol>
       </div></section>
@@ -38,7 +38,7 @@ export default function RootCanal() {
 
       <section className="sec soft"><div className="wrap g2">
         <div className="rv"><Img n="m03" alt="Lek. dent. Tomasz Kruk przy mikroskopie" arch ratio="4/5" /></div>
-        <div className="rv"><p className="k">Leczy</p><h2>lek. dent. Tomasz Kruk</h2><p className="lead" style={{ margin: '20px 0 32px' }}>Endodoncja od 2014 roku, ponad 3 000 wyleczonych kanałów. Uczy endodoncji na kursach dla lekarzy. Po pracy piecze chleb na zakwasie.</p><a className="btn b-green" href={href('/rezerwacja/?lekarz=kruk')}>Umów się do dr. Kruka</a></div>
+        <div className="rv"><h2>Leczy Tomasz Kruk</h2><p className="lead" style={{ margin: '20px 0 32px' }}>Endodoncja od 2014 roku, ponad 3 000 wyleczonych kanałów. Uczy endodoncji na kursach dla lekarzy. Po pracy piecze chleb na zakwasie.</p><a className="btn b-green" href={href('/rezerwacja/?lekarz=kruk')}>Umów się do dr. Kruka</a></div>
       </div></section>
 
       <section className="sec"><div className="wrap g2" style={{ alignItems: 'start' }}>
